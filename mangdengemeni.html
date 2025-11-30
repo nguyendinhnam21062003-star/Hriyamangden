@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      H’riya Măng Đen Retreat | Nghe rừng thì thầm - Chạm vào bình yên
+    </title>
+    <meta
+      name="description"
+      content="Khu nghỉ dưỡng Eco-wellness 5 sao tại Măng Đen. Bungalow, Glamping, Forest Cinema và Spa thảo mộc Mơ Nâm."
+    />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      /* --- VARIABLES & RESET --- */
+      :root {
+        /* Brand Colors from Project Doc */
+        --forest: #1a3424; /* Xanh lá đậm - Chủ đạo */
+        --earth: #483019; /* Nâu đất - Phụ trợ */
+        --gold: #c59e57; /* Vàng nắng - Điểm nhấn sang trọng */
+        --cream: #f4f1ea; /* Màu nền nhẹ */
+        --text: #eaf5ee; /* Màu chữ trên nền tối */
+        --text-dark: #1a3424; /* Màu chữ trên nền sáng */
+        --muted: #a3b8ad;
+
+        --radius: 12px;
+        --shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--forest);
+        color: var(--text);
+        font-family: "Manrope", sans-serif;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: var(--transition);
+      }
+      img {
+        max-width: 100%;
+        display: block;
+        object-fit: cover;
+      }
+      ul {
+        list-style: none;
+      }
+
+      .container {
+        width: min(1200px, 92%);
+        margin-inline: auto;
+      }
+
+      /* --- ANIMATION UTILS --- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 1s ease-out;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* --- COMPONENTS --- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 28px;
+        border-radius: 50px;
+        background: linear-gradient(135deg, var(--gold), #b08d45);
+        color: #fff;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: var(--transition);
+        box-shadow: 0 4px 15px rgba(197, 158, 87, 0.3);
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(197, 158, 87, 0.5);
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: var(--text);
+        box-shadow: none;
+      }
+      .btn-outline:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: var(--text);
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+      .section-header h2 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        color: var(--gold);
+        margin-bottom: 10px;
+      }
+      .section-header p {
+        max-width: 600px;
+        margin: 0 auto;
+        color: var(--muted);
+      }
+
+      /* --- HEADER --- */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(26, 52, 36, 0.85);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 15px 0;
+        transition: var(--transition);
+      }
+      .nav-wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--gold);
+      }
+      .logo i {
+        color: var(--gold);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+      .nav-links a {
+        font-size: 0.95rem;
+        font-weight: 500;
+        position: relative;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: var(--gold);
+        transition: var(--transition);
+      }
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .mobile-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--text);
+        cursor: pointer;
+      }
+
+      /* --- HERO --- */
+      .hero {
+        position: relative;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-image: url("hero2.webp");
+        background-size: cover;
+        background-position: center;
+        filter: brightness(0.6);
+        animation: zoomSlow 20s infinite alternate;
+      }
+      @keyframes zoomSlow {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.1);
+        }
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        padding: 20px;
+      }
+      .hero-tag {
+        color: var(--gold);
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+        display: block;
+        font-weight: 600;
+      }
+      .hero h1 {
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        line-height: 1.1;
+        margin-bottom: 20px;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      }
+      .hero p {
+        font-size: 1.1rem;
+        color: #eee;
+        margin-bottom: 40px;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      /* --- ABOUT / USP --- */
+      .usp {
+        padding: 100px 0;
+        background: linear-gradient(to bottom, var(--forest), #0f2016);
+      }
+      .usp-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+      }
+      .usp-item {
+        background: rgba(255, 255, 255, 0.03);
+        padding: 30px;
+        border-radius: var(--radius);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: var(--transition);
+      }
+      .usp-item:hover {
+        background: rgba(255, 255, 255, 0.08);
+        transform: translateY(-5px);
+      }
+      .usp-icon {
+        color: var(--gold);
+        margin-bottom: 20px;
+      }
+      .usp-item h3 {
+        font-size: 1.25rem;
+        margin-bottom: 10px;
+        color: var(--gold);
+      }
+      .usp-item p {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      /* --- ROOMS --- */
+      .rooms {
+        padding: 100px 0;
+        background-color: var(--forest);
+      }
+      .room-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+      }
+
+      .room-card {
+        background: #fff;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        position: relative;
+      }
+      .room-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .room-img-wrap {
+        height: 250px;
+        position: relative;
+        overflow: hidden;
+      }
+      .room-img-wrap img {
+        width: 100%;
+        height: 100%;
+        transition: transform 0.6s ease;
+      }
+      .room-card:hover .room-img-wrap img {
+        transform: scale(1.1);
+      }
+
+      .room-tag {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: var(--gold);
+        color: #fff;
+        padding: 5px 12px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        border-radius: 4px;
+      }
+
+      .room-details {
+        padding: 25px;
+        color: var(--text-dark);
+      }
+      .room-details h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: var(--forest);
+      }
+      .room-meta {
+        display: flex;
+        gap: 15px;
+        font-size: 0.9rem;
+        color: #666;
+        margin-bottom: 15px;
+      }
+      .room-meta span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .room-price {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--earth);
+        margin-bottom: 20px;
+        display: block;
+      }
+
+      .room-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .btn-room-detail {
+        background: transparent;
+        border: 1px solid var(--forest);
+        color: var(--forest);
+        padding: 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+      .btn-room-detail:hover {
+        background: var(--forest);
+        color: #fff;
+      }
+
+      .btn-room-book {
+        background: var(--forest);
+        border: none;
+        color: #fff;
+        padding: 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      /* --- SERVICES --- */
+      .services {
+        padding: 100px 0;
+        background: #13261a;
+      }
+      .service-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+        margin-bottom: 80px;
+      }
+      .service-row:nth-child(even) .service-content {
+        order: 1;
+      }
+      .service-row:nth-child(even) .service-img {
+        order: 2;
+      }
+
+      .service-img {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        height: 320px;
+      }
+      .service-img::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 1px solid rgba(197, 158, 87, 0.3);
+        border-radius: 20px;
+        pointer-events: none;
+        margin: 10px;
+      }
+      .service-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .service-content h3 {
+        font-size: 2rem;
+        color: var(--gold);
+        margin-bottom: 15px;
+      }
+      .service-content p {
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .service-list li {
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #eee;
+      }
+      .service-list i {
+        color: var(--gold);
+      }
+
+      /* Forest Spa Carousel */
+      #forestSpaCarousel {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+      #forestSpaCarousel img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 0.6s ease;
+      }
+      #forestSpaCarousel img.active {
+        opacity: 1;
+      }
+
+      /* --- REVIEWS --- */
+      .reviews {
+        padding: 100px 0;
+        background: var(--forest);
+      }
+      .review-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+
+      .review-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 30px;
+        border-radius: var(--radius);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        position: relative;
+      }
+      .review-quote {
+        font-size: 3rem;
+        color: var(--gold);
+        line-height: 0;
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        opacity: 0.3;
+      }
+      .review-text {
+        margin: 20px 0;
+        font-style: italic;
+        color: #eee;
+        min-height: 80px;
+      }
+      .reviewer {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+      .reviewer-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #ccc;
+        object-fit: cover;
+      }
+      .reviewer-info h4 {
+        font-size: 1rem;
+        color: var(--gold);
+      }
+      .reviewer-info span {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      /* --- BOOKING SECTION --- */
+      .booking-sec {
+        padding: 100px 0;
+        background: url("https://images.unsplash.com/photo-1445964047600-cdbdb873673d?q=80&w=2000&auto=format&fit=crop")
+          center/cover fixed;
+        position: relative;
+      }
+      .booking-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(14, 28, 20, 0.85);
+      }
+
+      .booking-container {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 50px;
+        align-items: center;
+      }
+
+      .booking-info h2 {
+        font-size: 3rem;
+        color: var(--gold);
+        margin-bottom: 20px;
+      }
+      .booking-form-wrap {
+        background: #fff;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        color: var(--text-dark);
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      .form-group.full {
+        grid-column: span 2;
+      }
+      .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+        color: var(--forest);
+      }
+      .form-control {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-family: inherit;
+        transition: var(--transition);
+      }
+      .form-control:focus {
+        border-color: var(--gold);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(197, 158, 87, 0.1);
+      }
+
+      .checkbox-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 10px;
+      }
+      .checkbox-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .checkbox-item input {
+        accent-color: var(--gold);
+        width: 18px;
+        height: 18px;
+      }
+
+      /* --- FOOTER --- */
+      footer {
+        background: #0b1a12;
+        padding: 60px 0 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+      .footer-brand h3 {
+        color: var(--gold);
+        margin-bottom: 15px;
+      }
+      .footer-links h4 {
+        color: #fff;
+        margin-bottom: 20px;
+      }
+      .footer-links ul li {
+        margin-bottom: 10px;
+      }
+      .footer-links a:hover {
+        color: var(--gold);
+      }
+      .copyright {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      /* --- MODALS --- */
+      /* Room Detail Modal */
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(5px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+      }
+      .modal.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .modal-content {
+        background: #fff;
+        width: 90%;
+        max-width: 900px;
+        max-height: 90vh;
+        border-radius: 20px;
+        overflow-y: auto;
+        position: relative;
+        color: var(--text-dark);
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .close-modal {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.8);
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        font-size: 1.2rem;
+      }
+
+      .detail-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+      }
+      .detail-gallery {
+        background: #f0f0f0;
+        padding: 20px;
+        display: grid;
+        gap: 10px;
+      }
+      .main-img {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+        border-radius: 12px;
+      }
+      .thumb-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .thumb-img {
+        width: 100%;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 8px;
+        cursor: pointer;
+        opacity: 0.7;
+        transition: 0.3s;
+      }
+      .thumb-img:hover {
+        opacity: 1;
+      }
+
+      .detail-info {
+        padding: 40px;
+      }
+      .detail-info h3 {
+        font-size: 2rem;
+        color: var(--forest);
+        margin-bottom: 10px;
+      }
+      .detail-price {
+        color: var(--earth);
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+      .detail-desc {
+        color: #555;
+        margin-bottom: 30px;
+      }
+
+      .detail-amenities {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+      .da-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.9rem;
+        color: #444;
+      }
+      .da-item i {
+        color: var(--gold);
+      }
+
+      /* Success Popup */
+      .success-popup {
+        background: #fff;
+        padding: 40px;
+        text-align: center;
+        border-radius: 20px;
+        max-width: 450px;
+        width: 90%;
+        position: relative;
+        transform: scale(0.8);
+        transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      .modal.active .success-popup {
+        transform: scale(1);
+      }
+      .success-icon {
+        width: 80px;
+        height: 80px;
+        background: #e8f5e9;
+        color: var(--forest);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 20px;
+      }
+      .success-popup h3 {
+        color: var(--forest);
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+      }
+      .success-popup p {
+        color: #666;
+        margin-bottom: 25px;
+      }
+
+      /* --- RESPONSIVE --- */
+      @media (max-width: 900px) {
+        .service-row,
+        .service-row:nth-child(even) .service-content {
+          display: block;
+          order: unset;
+        }
+        .service-img {
+          margin-bottom: 30px;
+          height: 250px;
+        }
+        .service-img img {
+          width: 100%;
+          height: 100%;
+        }
+        .booking-container {
+          grid-template-columns: 1fr;
+        }
+        .detail-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-img {
+          height: 250px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+        .mobile-toggle {
+          display: block;
+        }
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+        .review-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+          overflow-x: auto;
+          padding-bottom: 20px;
+          scroll-snap-type: x mandatory;
+        }
+        .review-card {
+          min-width: 85vw;
+          scroll-snap-align: center;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="container nav-wrap">
+        <a
+          href="#"
+          class="logo"
+          style="display: flex; align-items: center; gap: 10px"
+        >
+          <img src="logo.jpg" alt="Hriya Mang Den" style="height: 32px" />
+          <span>H'riya Măng Đen</span>
+        </a>
+        <div class="nav-links">
+          <a href="#about">Về H’riya</a>
+          <a href="#rooms">Hạng phòng</a>
+          <a href="#services">Trải nghiệm</a>
+          <a href="#reviews">Đánh giá</a>
+          <a href="#contact">Liên hệ</a>
+        </div>
+        <a href="#booking" class="btn"
+          >Đặt phòng ngay <i data-lucide="arrow-right" size="18"></i
+        ></a>
+        <button class="mobile-toggle"><i data-lucide="menu"></i></button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-bg"></div>
+      <div class="hero-content reveal">
+        <span class="hero-tag">Wellness & Eco-Retreat 5★</span>
+        <h1>Nghe rừng thì thầm<br />Chạm vào bình yên</h1>
+        <p>
+          Trải nghiệm nghỉ dưỡng chữa lành giữa rừng thông nguyên sinh.
+          <br />Nơi thân – tâm – trí được tái tạo bởi thiên nhiên và sự tinh tế.
+        </p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn">Đặt kỳ nghỉ của bạn</a>
+          <a href="#rooms" class="btn btn-outline">Khám phá phòng</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- USP / ABOUT -->
+    <section id="about" class="usp">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Giá Trị Cốt Lõi</h2>
+          <p>
+            Không chỉ là một nơi để ở, H’riya là một hành trình trở về với chính
+            mình.
+          </p>
+        </div>
+        <div class="usp-grid">
+          <div class="usp-item reveal">
+            <div class="usp-icon"><i data-lucide="trees" size="40"></i></div>
+            <h3>Nature-first</h3>
+            <p>
+              Khuôn viên 5ha rừng thông, giữ lại 70% diện tích tự nhiên nguyên
+              bản. Không khí trong lành 18-22°C quanh năm.
+            </p>
+          </div>
+          <div class="usp-item reveal">
+            <div class="usp-icon">
+              <i data-lucide="heart-handshake" size="40"></i>
+            </div>
+            <h3>Healing & Wellness</h3>
+            <p>
+              Liệu trình Spa từ thảo mộc Mơ Nâm bản địa, Thiền và Yoga giữa rừng
+              giúp tái tạo năng lượng.
+            </p>
+          </div>
+          <div class="usp-item reveal">
+            <div class="usp-icon"><i data-lucide="gem" size="40"></i></div>
+            <h3>Eco-Luxury</h3>
+            <p>
+              Kiến trúc tối giản (Eco-minimalism), sử dụng vật liệu gỗ, đá tự
+              nhiên nhưng đầy đủ tiện nghi 5 sao.
+            </p>
+          </div>
+          <div class="usp-item reveal">
+            <div class="usp-icon"><i data-lucide="utensils" size="40"></i></div>
+            <h3>Farm-to-Table</h3>
+            <p>
+              Ẩm thực lành mạnh từ nông trại hữu cơ ngay tại khuôn viên, mang
+              đậm hương vị Tây Nguyên.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOMS -->
+    <section id="rooms" class="rooms">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Hạng Phòng & Glamping</h2>
+          <p>
+            Mỗi không gian là một tác phẩm nghệ thuật hòa mình vào thiên nhiên.
+          </p>
+        </div>
+
+        <div class="room-grid">
+          <!-- Bungalow -->
+          <article class="room-card reveal">
+            <div class="room-img-wrap">
+              <img src="anh1bungalow.jpg" alt="Bungalow" />
+              <span class="room-tag">Best Seller</span>
+            </div>
+            <div class="room-details">
+              <h3>Bungalow Forest View</h3>
+              <div class="room-meta">
+                <span><i data-lucide="maximize" size="16"></i> 45m²</span>
+                <span><i data-lucide="users" size="16"></i> 2 Người</span>
+              </div>
+              <p style="color: #777; font-size: 0.9rem; margin-bottom: 15px">
+                Kiến trúc gỗ mây, vòm cong mềm mại, bồn tắm gỗ riêng tư hướng
+                suối.
+              </p>
+              <span class="room-price">2.800.000 - 3.200.000 VNĐ/đêm</span>
+              <div class="room-actions">
+                <button
+                  class="btn-room-detail"
+                  onclick="openRoomDetail('bungalow')"
+                >
+                  Chi tiết
+                </button>
+                <a href="#booking" class="btn-room-book">Đặt ngay</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Glamping -->
+          <article class="room-card reveal">
+            <div class="room-img-wrap">
+              <img src="anhglamping1.jpeg" alt="Glamping" />
+              <span class="room-tag">Trải nghiệm</span>
+            </div>
+            <div class="room-details">
+              <h3>Luxury Glamping</h3>
+              <div class="room-meta">
+                <span><i data-lucide="maximize" size="16"></i> 25m²</span>
+                <span><i data-lucide="users" size="16"></i> 2 Người</span>
+              </div>
+              <p style="color: #777; font-size: 0.9rem; margin-bottom: 15px">
+                Lều canvas cao cấp giữa bãi cỏ, có khu đốt lửa trại riêng. Tiện
+                nghi, ấm áp.
+              </p>
+              <span class="room-price">1.800.000 - 2.200.000 VNĐ/đêm</span>
+              <div class="room-actions">
+                <button
+                  class="btn-room-detail"
+                  onclick="openRoomDetail('glamping')"
+                >
+                  Chi tiết
+                </button>
+                <a href="#booking" class="btn-room-book">Đặt ngay</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Standard -->
+          <article class="room-card reveal">
+            <div class="room-img-wrap">
+              <img src="stdroom1.jpg" alt="Standard Room" />
+            </div>
+            <div class="room-details">
+              <h3>Standard Room</h3>
+              <div class="room-meta">
+                <span><i data-lucide="maximize" size="16"></i> 20m²</span>
+                <span><i data-lucide="users" size="16"></i> 2 Người</span>
+              </div>
+              <p style="color: #777; font-size: 0.9rem; margin-bottom: 15px">
+                Nằm trong tòa nhà trung tâm, thiết kế tối giản, cửa kính lớn
+                view rừng.
+              </p>
+              <span class="room-price">1.200.000 - 1.500.000 VNĐ/đêm</span>
+              <div class="room-actions">
+                <button
+                  class="btn-room-detail"
+                  onclick="openRoomDetail('standard')"
+                >
+                  Chi tiết
+                </button>
+                <a href="#booking" class="btn-room-book">Đặt ngay</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES / EXPERIENCES -->
+    <section id="services" class="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Trải Nghiệm Chữa Lành</h2>
+          <p>Hệ sinh thái dịch vụ được thiết kế để đánh thức mọi giác quan.</p>
+        </div>
+
+        <!-- Service 1 -->
+        <div class="service-row reveal">
+          <div class="service-img">
+            <div id="forestSpaCarousel">
+              <img class="active" src="spa1.jpg" alt="Forest Spa" />
+              <img src="spa2.jpg" alt="Forest Spa" />
+              <img src="spa3.jpg" alt="Forest Spa" />
+            </div>
+          </div>
+          <div class="service-content">
+            <h3>Spa Thảo Mộc</h3>
+            <p>
+              Khu spa nằm bên hồ với 5 phòng trị liệu riêng biệt. Sử dụng nguyên
+              liệu bản địa như sả Măng Đen, gừng rừng, oải hương.
+            </p>
+            <ul class="service-list">
+              <li>
+                <i data-lucide="check-circle" size="18"></i> Liệu trình Forest
+                Detox (120 phút)
+              </li>
+              <li>
+                <i data-lucide="check-circle" size="18"></i> Ngâm chân thảo mộc
+                & Massage đá nóng
+              </li>
+              <li>
+                <i data-lucide="check-circle" size="18"></i> Trà thảo mộc trước
+                và sau trị liệu
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Service 2: Forest Cinema -->
+        <div class="service-row reveal">
+          <div class="service-img">
+            <img src="cinema1.jpg" alt="Forest Cinema" />
+          </div>
+          <div class="service-content">
+            <h3>Forest Cinema</h3>
+            <p>Rạp phim không gian mở, gần gũi với thiên nhiên</p>
+            <ul class="service-list">
+              <li>
+                <i data-lucide="check-circle" size="18"></i> Chiếu phim cuối
+                tuần (T6, T7, CN)
+              </li>
+              <li>
+                <i data-lucide="check-circle" size="18"></i> Set bắp rang & đồ
+                uống đi kèm
+              </li>
+              <li>
+                <i data-lucide="check-circle" size="18"></i> Không gian nghe
+                rừng, âm thanh vọng
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Service 3: Workshop Thu Cong -->
+        <div class="service-row reveal">
+          <div class="service-img">
+            <img src="workshop1.jpg" alt="Workshop" />
+          </div>
+          <div class="service-content">
+            <h3>Workshop Thủ Công</h3>
+            <p>
+              Lớp hướng dẫn làm nến, tinh dầu với nguyên liệu thảo mộc bản địa
+              tại Hriya Craft Studio.
+            </p>
+            <ul class="service-list">
+              <li>
+                <i data-lucide="check-circle" size="18"></i> Workshop làm nến
+                thơm & tinh dầu
+              </li>
+              <li>
+                <i data-lucide="check-circle" size="18"></i> Công cụ và nguyên
+                liệu đầy đủ
+              </li>
+              <li>
+                <i data-lucide="check-circle" size="18"></i> Không gian sáng tạo
+                Craft Studio
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Service 4: Van Dong Ngoai Troi -->
+        <div class="service-row reveal">
+          <div class="service-img">
+            <img src="xedap1.jpg" alt="Hoat dong ngoai troi" />
+          </div>
+          <div class="service-content">
+            <h3>Vận động ngoài trời</h3>
+            <p>
+              Khởi động ngày mới hoặc kết thúc ngày bằng hoạt động kết nối sâu
+              sắc với rừng.
+            </p>
+            <ul class="service-list">
+              <li>
+                <i data-lucide="check-circle" size="18"></i> Tour đạp xe & đi bộ
+                rừng sáng mai
+              </li>
+              <li>
+                <i data-lucide="check-circle" size="18"></i> Yoga & Thiền bên hồ
+                Đắk Ke
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Service 5: Am Thuc Farm-to-Table -->
+        <div class="service-row reveal">
+          <div class="service-img">
+            <img src="farm1.jpg" alt="Am thuc" />
+          </div>
+          <div class="service-content">
+            <h3>Ẩm thực Farm-to-Table</h3>
+            <p>
+              Thưởng thức nguyên liệu từ vườn hữu cơ, chế biến theo phong cách
+              bản địa tại Măng Đen.
+            </p>
+            <ul class="service-list">
+              <li>
+                <i data-lucide="check-circle" size="18"></i> Bữa tối 5 món lành
+                mạnh
+              </li>
+              <li>
+                <i data-lucide="check-circle" size="18"></i> Set nướng ngoài
+                trời theo yêu cầu
+              </li>
+              <li>
+                <i data-lucide="check-circle" size="18"></i> Nếm đặc sản Tây
+                Nguyên tươi mới
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" class="reviews">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Cảm Nhận Khách Hàng</h2>
+          <p>
+            Những câu chuyện từ những vị khách đã tìm thấy bình yên tại H’riya.
+          </p>
+        </div>
+
+        <div class="review-grid">
+          <!-- Review 1 -->
+          <div class="review-card reveal">
+            <span class="review-quote">“</span>
+            <div class="review-text">
+              “Không gian yên tĩnh tuyệt đối, mùi gỗ thông và buổi thiền sáng đã
+              chữa lành tôi sau một năm bận rộn. Bungalow rất ấm cúng và riêng
+              tư.”
+            </div>
+            <div class="reviewer">
+              <img
+                src="https://randomuser.me/api/portraits/women/44.jpg"
+                alt="Ava"
+                class="reviewer-avatar"
+              />
+              <div class="reviewer-info">
+                <h4>Chị Minh Anh</h4>
+                <span>Urban Escape Seeker</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="review-card reveal">
+            <span class="review-quote">“</span>
+            <div class="review-text">
+              “Gia đình tôi đã có một kỳ nghỉ tuyệt vời. Các bé rất thích
+              workshop làm nến và rạp phim trong rừng. Nhân viên cực kỳ chu đáo
+              và tinh tế.”
+            </div>
+            <div class="reviewer">
+              <img
+                src="https://randomuser.me/api/portraits/men/32.jpg"
+                alt="Ava"
+                class="reviewer-avatar"
+              />
+              <div class="reviewer-info">
+                <h4>Anh Hoàng Nam</h4>
+                <span>Khách gia đình</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="review-card reveal">
+            <span class="review-quote">“</span>
+            <div class="review-text">
+              “Spa thảo mộc là điểm nhấn không thể bỏ qua. Kỹ thuật viên tay
+              nghề cao, không gian spa nhìn ra hồ rất chill. Chắc chắn sẽ quay
+              lại.”
+            </div>
+            <div class="reviewer">
+              <img
+                src="https://randomuser.me/api/portraits/women/68.jpg"
+                alt="Ava"
+                class="reviewer-avatar"
+              />
+              <div class="reviewer-info">
+                <h4>Chị Thảo Vy</h4>
+                <span>Couple Retreat</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section id="booking" class="booking-sec">
+      <div class="booking-overlay"></div>
+      <div class="container booking-container">
+        <div class="booking-info reveal">
+          <h2>Đặt Phòng Ngay</h2>
+          <p style="color: #eee; font-size: 1.1rem; margin-bottom: 30px">
+            Hãy để chúng tôi chuẩn bị cho bạn một hành trình nghỉ dưỡng trọn
+            vẹn. Để lại thông tin và đội ngũ H’riya sẽ liên hệ xác nhận trong
+            vòng 30 phút.
+          </p>
+          <ul style="color: #ddd; space-y: 10px">
+            <li style="margin-bottom: 10px">
+              <i
+                data-lucide="check"
+                style="display: inline; width: 18px; color: var(--gold)"
+              ></i>
+              Miễn phí bữa sáng & Trà thảo mộc
+            </li>
+            <li style="margin-bottom: 10px">
+              <i
+                data-lucide="check"
+                style="display: inline; width: 18px; color: var(--gold)"
+              ></i>
+              Giảm 10% Spa khi đặt trước
+            </li>
+            <li>
+              <i
+                data-lucide="check"
+                style="display: inline; width: 18px; color: var(--gold)"
+              ></i>
+              Hỗ trợ xe đưa đón nội khu
+            </li>
+          </ul>
+        </div>
+
+        <div class="booking-form-wrap reveal">
+          <form id="bookingForm" onsubmit="handleBooking(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Họ và tên *</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  required
+                  placeholder="Nhập họ tên của anh/chị"
+                />
+              </div>
+              <div class="form-group">
+                <label>Số điện thoại *</label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  required
+                  placeholder="Nhập SĐT liên hệ"
+                />
+              </div>
+
+              <div class="form-group">
+                <label>Ngày nhận phòng</label>
+                <input type="date" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Ngày trả phòng</label>
+                <input type="date" class="form-control" required />
+              </div>
+
+              <div class="form-group">
+                <label>Loại phòng</label>
+                <select class="form-control">
+                  <option>Bungalow Forest View (2.8tr - 3.2tr)</option>
+                  <option>Luxury Glamping (1.8tr - 2.2tr)</option>
+                  <option>Standard Room (1.2tr - 1.5tr)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Số lượng khách</label>
+                <select class="form-control">
+                  <option>1 người</option>
+                  <option>2 người</option>
+                  <option>Gia đình (3-4 người)</option>
+                  <option>Nhóm (5+ người)</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label>Dịch vụ quan tâm thêm (Không bắt buộc)</label>
+                <div class="checkbox-group">
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="service" value="spa" /> Spa
+                    Thảo Mộc
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="service" value="cinema" />
+                    Forest Cinema
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="service" value="workshop" />
+                    Workshop Nến/Tinh dầu
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="service" value="tour" /> Tour
+                    Đạp xe/Trekking
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group full">
+                <label>Ghi chú thêm</label>
+                <textarea
+                  class="form-control"
+                  rows="3"
+                  placeholder="Yêu cầu đặc biệt (ăn chay, trang trí phòng, dị ứng với loại thực phẩm, mùi hương...)"
+                ></textarea>
+              </div>
+
+              <div class="form-group full">
+                <button
+                  type="submit"
+                  class="btn"
+                  style="width: 100%; justify-content: center"
+                >
+                  Gửi Yêu Cầu Đặt Phòng
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <h3
+              class="logo"
+              style="display: flex; align-items: center; gap: 10px"
+            >
+              <img src="logo.jpg" alt="Hriya Mang Den" style="height: 32px" />
+              <span>H'riya Măng Đen</span>
+            </h3>
+            <p>
+              Khu nghỉ dưỡng sinh thái kết hợp trị liệu sức khỏe toàn diện. Nơi
+              bạn tìm thấy sự cân bằng giữa đại ngàn Tây Nguyên.
+            </p>
+          </div>
+          <div class="footer-links">
+            <h4>Liên Hệ</h4>
+            <ul>
+              <li>
+                <i data-lucide="map-pin" size="14"></i> Xã Măng Đen, Huyện Kon
+                Plông, Kon Tum
+              </li>
+              <li><i data-lucide="phone" size="14"></i> 0900 123 456</li>
+              <li>
+                <i data-lucide="mail" size="14"></i> booking@hriya-retreat.com
+              </li>
+            </ul>
+          </div>
+          <div class="footer-links">
+            <h4>Khám Phá</h4>
+            <ul>
+              <li><a href="#about">Về chúng tôi</a></li>
+              <li><a href="#services">Dịch vụ Spa & Wellness</a></li>
+              <li><a href="#rooms">Hạng phòng</a></li>
+              <li><a href="#">Chính sách bảo mật</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>© 2025 H’riya Măng Đen Retreat. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- POPUPS / MODALS -->
+
+    <!-- 1. Success Popup -->
+    <div class="modal" id="successModal">
+      <div class="success-popup">
+        <div class="success-icon">
+          <i data-lucide="check" size="40"></i>
+        </div>
+        <h3>Đặt Phòng Thành Công!</h3>
+        <p>
+          Cảm ơn quý anh/chị đã chọn H’riya. Nhân viên của chúng tôi sẽ liên hệ
+          với quý anh/chị qua số điện thoại đã cung cấp trong vòng 30 phút để
+          xác nhận.
+        </p>
+        <button class="btn" onclick="closeModal('successModal')">
+          Đã hiểu
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. Room Detail Modal (Dynamic Content) -->
+    <div class="modal" id="roomModal">
+      <div class="modal-content">
+        <button class="close-modal" onclick="closeModal('roomModal')">
+          <i data-lucide="x"></i>
+        </button>
+        <div class="detail-grid">
+          <!-- Gallery Side -->
+          <div class="detail-gallery">
+            <img id="detailMainImg" src="" class="main-img" alt="Room Main" />
+            <div class="thumb-grid" id="detailThumbs">
+              <!-- Thumbs injected by JS -->
+            </div>
+          </div>
+          <!-- Info Side -->
+          <div class="detail-info">
+            <h3 id="detailTitle">Tên Phòng</h3>
+            <div class="detail-price" id="detailPrice">Giá tiền</div>
+            <p class="detail-desc" id="detailDesc">Mô tả phòng...</p>
+
+            <h4>Tiện ích phòng:</h4>
+            <div class="detail-amenities" id="detailAmenities">
+              <!-- Amenities injected by JS -->
+            </div>
+
+            <a href="#booking" class="btn" onclick="closeModal('roomModal')"
+              >Đặt Phòng Này</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Initialize Icons
+      lucide.createIcons();
+
+      // --- ANIMATION ON SCROLL ---
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+
+      // --- MOBILE MENU ---
+      const mobileBtn = document.querySelector(".mobile-toggle");
+      const navLinks = document.querySelector(".nav-links");
+      // Simple toggle logic can be expanded for full mobile drawer
+      mobileBtn.addEventListener("click", () => {
+        const header = document.querySelector("header");
+        header.style.backgroundColor =
+          header.style.backgroundColor === "rgb(26, 52, 36)"
+            ? "rgba(26, 52, 36, 0.85)"
+            : "#1a3424";
+        alert("Mobile menu clicked - (Implement drawer here in production)");
+      });
+
+      // --- ROOM DATA ---
+      const roomData = {
+        bungalow: {
+          title: "Bungalow Forest View",
+          price: "2.800.000 - 3.200.000 VNĐ",
+          desc: "Hòa mình vào thiên nhiên với Bungalow gỗ biệt lập. Thiết kế vòm cong mềm mại lấy cảm hứng từ kiến trúc bản địa, nội thất gỗ ấm cúng. Hiên nhà rộng rãi để bạn thưởng thức trà chiều và ngắm rừng thông.",
+          mainImg: "anh2bungalow.jpg",
+          thumbs: [
+            "anh3bungalow.jpg",
+            "anh4bungalow.jpg",
+            "https://images.unsplash.com/photo-1611892440504-42a792e24d32?q=80&w=400&auto=format&fit=crop",
+          ],
+          amenities: [
+            "Bồn tắm gỗ",
+            "Ban công view suối",
+            "Minibar miễn phí",
+            "Xe điện đưa đón",
+            "Ưu đãi 10% Spa",
+          ],
+        },
+        glamping: {
+          title: "Luxury Glamping Tent",
+          price: "1.800.000 - 2.200.000 VNĐ",
+          desc: "Trải nghiệm cắm trại sang trọng giữa rừng. Lều canvas cao cấp được trang bị đầy đủ đệm êm, đèn sưởi và khu vực đốt lửa trại riêng tư. Thích hợp cho các cặp đôi thích sự lãng mạn.",
+          mainImg: "anhglamping2.jpg",
+          thumbs: ["anhglamping3.jpg", "anhglamping4.jpg", "anhglamping5.jpg"],
+          amenities: [
+            "Khu lửa trại riêng",
+            "Đèn sưởi",
+            "Toilet riêng biệt",
+            "Vé xem Forest Cinema",
+            "Set trà chiều",
+          ],
+        },
+        standard: {
+          title: "Standard Room",
+          price: "1.200.000 - 1.500.000 VNĐ",
+          desc: "Nằm trong tòa nhà trung tâm, phòng Standard mang phong cách tối giản (minimalism) với cửa kính lớn đón ánh sáng tự nhiên. Lựa chọn kinh tế nhưng vẫn đầy đủ tiện nghi.",
+          mainImg: "stdroom2.jpg",
+          thumbs: ["stdroom3.jpg", "stdroom4.jpg", "stdroom5.jpg"],
+          amenities: [
+            "Cửa kính lớn",
+            "Vòi sen đứng",
+            "Máy sấy tóc",
+            "Trà & Cà phê",
+            "Wifi tốc độ cao",
+          ],
+        },
+      };
+
+      // --- MODAL LOGIC ---
+      function openRoomDetail(type) {
+        const data = roomData[type];
+        const modal = document.getElementById("roomModal");
+
+        // Populate Content
+        document.getElementById("detailTitle").textContent = data.title;
+        document.getElementById("detailPrice").textContent = data.price;
+        document.getElementById("detailDesc").textContent = data.desc;
+
+        // Images
+        document.getElementById("detailMainImg").src = data.mainImg;
+        const thumbContainer = document.getElementById("detailThumbs");
+        thumbContainer.innerHTML = "";
+        data.thumbs.forEach((src) => {
+          const img = document.createElement("img");
+          img.src = src;
+          img.className = "thumb-img";
+          img.onclick = () =>
+            (document.getElementById("detailMainImg").src = src);
+          thumbContainer.appendChild(img);
+        });
+
+        // Amenities
+        const ameContainer = document.getElementById("detailAmenities");
+        ameContainer.innerHTML = "";
+        data.amenities.forEach((ame) => {
+          const div = document.createElement("div");
+          div.className = "da-item";
+          div.innerHTML = `<i data-lucide="check" size="16"></i> ${ame}`;
+          ameContainer.appendChild(div);
+        });
+        lucide.createIcons(); // Re-init icons for new content
+
+        modal.classList.add("active");
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("active");
+      }
+
+      // Close on click outside
+      window.onclick = function (event) {
+        if (event.target.classList.contains("modal")) {
+          event.target.classList.remove("active");
+        }
+      };
+
+      // Forest Spa carousel autoplay
+      const forestSpaSlides = Array.from(
+        document.querySelectorAll("#forestSpaCarousel img")
+      );
+      let forestSpaIndex = 0;
+      if (forestSpaSlides.length) {
+        forestSpaSlides[0].classList.add("active");
+        setInterval(() => {
+          forestSpaSlides[forestSpaIndex].classList.remove("active");
+          forestSpaIndex = (forestSpaIndex + 1) % forestSpaSlides.length;
+          forestSpaSlides[forestSpaIndex].classList.add("active");
+        }, 3000);
+      }
+
+      // --- BOOKING LOGIC ---
+      function handleBooking(e) {
+        e.preventDefault();
+        // Logic gửi data đi (giả lập)
+        // const formData = new FormData(e.target);
+
+        // Hiển thị Popup thành công
+        document.getElementById("successModal").classList.add("active");
+        e.target.reset(); // Reset form
+      }
+    </script>
+  </body>
+</html>
